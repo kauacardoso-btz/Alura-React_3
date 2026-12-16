@@ -8,9 +8,13 @@ function App() {
     document.documentElement.classList.toggle('dark', modoEscuro)
   }, [modoEscuro])
 
+  const alternarModo = () => {
+    setModoEscuro((modoAtual) => !modoAtual)
+  }
+
   return (
     <>
-      <Header modoEscuro={modoEscuro} setModoEscuro={setModoEscuro}/>
+      <Header modoEscuro={modoEscuro} onAlternarModo={alternarModo}/>
     </>
   )
 }
