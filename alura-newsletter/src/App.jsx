@@ -2,10 +2,15 @@ import { useEffect, useState } from 'react'
 import { Header } from './components/Header/Header'
 
 function App() {
-  const [modoEscuro, setModoEscuro] = useState(false)
+  const [modoEscuro, setModoEscuro] = useState(() => {
+    const temaSalvo = localStorage.getItem('theme')
+    if (temaSalvo !== null) return temaSalvo === 'dark'
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+  })
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', modoEscuro)
+    localStorage.setItem('theme', modoEscuro ? 'dark' : 'light')
   }, [modoEscuro])
 
   const alternarModo = () => {
@@ -14,7 +19,7 @@ function App() {
 
   return (
     <>
-      <Header modoEscuro={modoEscuro} onAlternarModo={alternarModo}/>
+      <Header modoEscuro={modoEscuro} onAlternarModo={alternarModo} />
     </>
   )
 }
