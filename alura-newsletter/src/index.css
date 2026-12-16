@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -7,4 +8,6 @@
 
     --color-alura-100: #167bf7;
     --color-alura-200: #051933;
+
+    --font-sans: "Montserrat", sans-serif;
 }
