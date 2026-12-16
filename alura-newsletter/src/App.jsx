@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Header } from './components/Header/Header'
+import { ArticleList } from './components/ArticleList/ArticleList'
 
 function App() {
   const [modoEscuro, setModoEscuro] = useState(() => {
@@ -20,6 +21,7 @@ function App() {
   return (
     <>
       <Header modoEscuro={modoEscuro} onAlternarModo={alternarModo} />
+      <ArticleList />
     </>
   )
 }
