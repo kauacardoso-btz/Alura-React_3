@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Header } from './components/Header/Header'
 import { ArticleList } from './components/ArticleList/ArticleList'
+import { Form } from './components/Form/Form'
 
 function App() {
   const [modoEscuro, setModoEscuro] = useState(() => {
@@ -18,11 +19,23 @@ function App() {
     setModoEscuro((modoAtual) => !modoAtual)
   }
 
+  const [user, setUser] = useState()
+  const hasUser = Boolean(user)
+
   return (
-    <>
-      <Header modoEscuro={modoEscuro} onAlternarModo={alternarModo} />
-      <ArticleList />
-    </>
+    <div className="min-h-dvh flex flex-col">
+      <Header
+        modoEscuro={modoEscuro}
+        onAlternarModo={alternarModo}
+      />
+
+      {hasUser
+        ? <ArticleList />
+        : <main className="flex-1 flex items-center justify-center">
+            <Form onSubmit={setUser} />
+          </main>
+      }
+    </div>
   )
 }
 
