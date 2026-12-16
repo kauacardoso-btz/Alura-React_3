@@ -24,7 +24,8 @@ function App() {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <Header
+      <Header 
+        user={user}
         modoEscuro={modoEscuro}
         onAlternarModo={alternarModo}
       />
