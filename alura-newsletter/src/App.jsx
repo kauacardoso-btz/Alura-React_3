@@ -1,11 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Header } from './components/Header/Header'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [modoEscuro, setModoEscuro] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', modoEscuro)
+  }, [modoEscuro])
 
   return (
     <>
-      <h1>Hello Tailwind</h1>
+      <Header modoEscuro={modoEscuro} setModoEscuro={setModoEscuro}/>
     </>
   )
 }
