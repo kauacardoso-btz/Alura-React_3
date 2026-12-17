@@ -10,6 +10,7 @@ export const Header = ({ user, modoEscuro, onAlternarModo, logoutUser }) => {
       <article className="flex gap-3">
         <ToggleTheme modo={modoEscuro} onAlternarModo={onAlternarModo} />
         <Button
+          style=""
           aoClicar={logoutUser}
           content={
             <ArrowRightStartOnRectangleIcon
