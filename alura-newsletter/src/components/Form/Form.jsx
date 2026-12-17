@@ -1,6 +1,5 @@
 import { useState } from "react"
 import { InputForm } from "./InputForm"
-import { ButtonForm } from "./ButtonForm"
 import { Button } from "../Button/Button"
 
 export const Form = ({ onSubmit }) => {
@@ -35,12 +34,10 @@ export const Form = ({ onSubmit }) => {
                 placeholder="Informe seu email..."
                 value={email}
                 aoAlternado={(e) => setEmail(e.target.value)}
+                required={true}
             />
 
             <Button
-                style="bg-alura-100 dark:bg-dark-100 rounded-xl 
-                max-w-1/3 max-h-12 cursor-pointer text-gray-100 font-bold
-                active:scale-95 shadow-sm hover:bg-alura-200"
                 type="submit"
                 content="Seguir"
             />
