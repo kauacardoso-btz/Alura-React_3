@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { InputForm } from "./InputForm"
+import { ButtonForm } from "./ButtonForm"
 
 export const Form = ({ onSubmit }) => {
     const [name, setName] = useState('')
@@ -19,7 +20,7 @@ export const Form = ({ onSubmit }) => {
             onSubmit={handleSubmit}
             className="bg-gray-200 dark:bg-dark-200 grid p-10 rounded-2xl min-h-96 min-w-150 shadow-lg"
         >
-            <InputForm 
+            <InputForm
                 label='Nome:'
                 placeholder="Informe seu nome..."
                 value={name}
@@ -27,7 +28,7 @@ export const Form = ({ onSubmit }) => {
                 required={true}
             />
 
-            <InputForm 
+            <InputForm
                 label='Email:'
                 type='email'
                 placeholder="Informe seu email..."
@@ -36,12 +37,10 @@ export const Form = ({ onSubmit }) => {
             />
 
 
-            <button
-                type="submit"
-                className="bg-alura-100 dark:bg-dark-100 rounded-xl 
-                max-w-1/3 max-h-12 cursor-pointer text-gray-100 font-bold
-                active:scale-95 shadow-sm hover:bg-alura-200"
-            >Seguir</button>
+            <ButtonForm
+                type='submit'
+                text='Seguir'
+            />
         </form>
     )
 }
