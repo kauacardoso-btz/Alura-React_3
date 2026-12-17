@@ -24,7 +24,10 @@ function App() {
   // Capturar usuário salvo
   const userSaved = localStorage.getItem('user')
   const [user, setUser] = useState(userSaved ? JSON.parse(userSaved) : userSaved)
-  const hasUser = Boolean(user)
+  const logoutUser = () => {
+    localStorage.removeItem('user')
+    setUser(null)
+  }
   useEffect(() => {
     user && localStorage.setItem('user', JSON.stringify(user))
   }, [user])
@@ -35,9 +38,10 @@ function App() {
         user={user}
         modoEscuro={modoEscuro}
         onAlternarModo={alternarModo}
+        logoutUser={logoutUser}
       />
 
-      {hasUser
+      {user
         ? <ArticleList />
         : <main className="flex-1 flex items-center justify-center">
           <Form onSubmit={setUser} />

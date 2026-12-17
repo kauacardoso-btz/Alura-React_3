@@ -1,14 +1,13 @@
 import { MoonIcon, SunIcon } from '@heroicons/react/24/solid'
+import { Button } from '../Button/Button'
 
-export const ToggleTheme = ({modo, onAlternarModo}) => {
+export const ToggleTheme = ({ modo, onAlternarModo }) => {
   return (
-    <button
-        type='button'
-        onClick={() => onAlternarModo()}
-      >
-        {modo
-          ? <SunIcon className='h-8 text-gray-100 hidden sm:block cursor-pointer'/>
-          : <MoonIcon className='h-8 text-gray-100 hidden sm:block cursor-pointer'/>}
-      </button>
+    <Button
+      aoClicar={() => onAlternarModo()}
+      content={modo
+        ? <SunIcon className='h-8 text-gray-100 hidden sm:block cursor-pointer hover:text-gray-400' />
+        : <MoonIcon className='h-8 text-gray-100 hidden sm:block cursor-pointer hover:text-gray-400' />}
+    />
   )
 }
