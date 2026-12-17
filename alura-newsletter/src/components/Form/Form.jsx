@@ -18,7 +18,7 @@ export const Form = ({ onSubmit }) => {
     return (
         <form
             onSubmit={handleSubmit}
-            className="bg-gray-200 dark:bg-dark-200 grid p-10 rounded-2xl min-h-96 min-w-150 shadow-lg"
+            className="grid min-h-96 min-w-150 rounded-2xl bg-gray-200 p-10 shadow-lg dark:bg-dark-200"
         >
             <InputForm
                 label='Nome:'
@@ -39,8 +39,10 @@ export const Form = ({ onSubmit }) => {
 
             <Button
                 type="submit"
-                content="Seguir"
-            />
+                className="w-full sm:w-1/3"
+            >
+                Seguir
+            </Button>
         </form>
     )
 }

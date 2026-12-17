@@ -13,8 +13,6 @@ export const TagList = ({ tags }) => {
       setNeedsWrap(measurement.getBoundingClientRect().width > container.clientWidth)
     }
 
-    // Measure the natural row independently of the current layout to avoid
-    // switching back and forth when the visible tags wrap.
     const observer = new ResizeObserver(updateLayout)
     observer.observe(container)
     observer.observe(measurement)

@@ -1,18 +1,29 @@
+const baseStyles =
+  "inline-flex cursor-pointer items-center justify-center rounded-xl font-bold text-gray-100 transition-all outline-none focus-visible:ring-2 focus-visible:ring-alura-100 active:scale-95"
+
+const variants = {
+  primary:
+    "bg-alura-100 px-6 shadow-sm hover:animate-pulse hover:bg-alura-200 dark:bg-dark-100",
+  icon:
+    "bg-transparent p-2 hover:text-gray-400",
+}
+
 export const Button = ({
-    type = 'button',
-    aoClicar,
-    content = 'Clique aqui',
-    style = `bg-alura-100 dark:bg-dark-100 rounded-xl max-w-1/3 max-h-12 
-    cursor:pointer text-gray-100 font-bold active:scale-95 shadow-sm hover:bg-alura-200 
-    hover:animate-pulse focus:dark:border-alura-100`
+  type = "button",
+  variant = "primary",
+  aoClicar,
+  children = "Clique aqui!",
+  className = "",
+  ...props
 }) => {
-    return (
-        <button
-            className={style}
-            onClick={aoClicar}
-            type={type}
-        >
-            {content}
-        </button>
-    )
+  return (
+    <button
+      type={type}
+      onClick={aoClicar}
+      className={`${baseStyles} ${variants[variant]} ${className}`}
+      {...props}
+    >
+      {children}
+    </button>
+  )
 }
